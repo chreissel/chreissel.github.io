@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Christina Reissel</title>
-  <meta name="description" content="Christina Reissel — physicist and machine-learning researcher at MIT working on gravitational waves (LIGO) and collider physics (CMS).">
+  <meta name="description" content="Christina Reissel — IAIFI Fellow at MIT developing machine learning to model and suppress noise in fundamental-physics experiments: LIGO, Project 8, and CMS.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -18,6 +18,9 @@
         <a href="#about">About</a>
         <a href="#research">Research</a>
         <a href="#publications">Publications</a>
+        <a href="#talks">Talks</a>
+        <a href="#awards">Awards</a>
+        <a href="#outreach">Teaching &amp; Outreach</a>
         <a href="#contact">Contact</a>
       </div>
     </nav>
@@ -32,26 +35,32 @@
       </div>
       <div class="hero-text">
         <h1>Christina Reissel</h1>
-        <p class="tagline">Postdoctoral Fellow · Massachusetts Institute of Technology</p>
+        <p class="tagline">IAIFI Fellow · Massachusetts Institute of Technology</p>
         <p>
-          I am a physicist working at the intersection of <strong>fundamental physics</strong> and
-          <strong>machine learning</strong>. As a postdoc at MIT, affiliated with the
-          <a href="https://iaifi.org/">NSF AI Institute for Artificial Intelligence and Fundamental Interactions (IAIFI)</a>,
-          I develop AI methods for gravitational-wave detectors in the
-          <a href="https://www.ligo.org/">LIGO</a> collaboration: denoising detector data,
-          mitigating seismic noise, and real-time signal detection.
+          I develop <strong>machine-learning methods that push the boundaries of what is measurable in
+          fundamental physics</strong>, extracting faint signals from noisy experimental data. A unifying theme
+          of my work is the design of AI systems that encode scientific knowledge, making them both powerful
+          for signal recovery and interpretable for scientific discovery.
         </p>
         <p>
-          Before MIT, I did my PhD at <a href="https://ethz.ch/">ETH Zürich</a> (advised by Rainer Wallny),
-          where I worked on the <a href="https://cms.cern/">CMS experiment</a> at CERN's Large Hadron Collider
-          on precision measurements of the Higgs boson in its decay to bottom quarks. I studied physics
-          at the University of Göttingen.
+          I am a Fellow of the <a href="https://iaifi.org/">NSF AI Institute for Artificial Intelligence and
+          Fundamental Interactions (IAIFI)</a> at MIT, after starting my postdoc as a Swiss National Science
+          Foundation Postdoc.Mobility Fellow. I work across gravitational-wave physics
+          (<a href="https://www.ligo.org/">LIGO</a>), neutrino-mass measurement
+          (<a href="https://www.project8.org/">Project 8</a>) and collider physics
+          (<a href="https://cms.cern/">CMS</a> at CERN).
+        </p>
+        <p>
+          I received my Ph.D. in Physics from <a href="https://ethz.ch/">ETH Zürich</a> in 2024, awarded the
+          ETH Silver Medal, for precision measurements of the Higgs boson in the H&rarr;b<span class="overline">b</span>
+          decay channel with CMS. I also hold an M.Sc. from ETH Zürich and a B.Sc. from the University of Göttingen.
         </p>
         <ul class="links">
           <li><a href="https://scholar.google.com/citations?user=xYvfT5sAAAAJ&hl=en">Google Scholar</a></li>
+          <li><a href="https://orcid.org/0000-0001-7080-1119">ORCID</a></li>
+          <li><a href="https://inspirehep.net/search?p=a%20C.Reissel.1">INSPIRE</a></li>
           <li><a href="https://github.com/chreissel">GitHub</a></li>
           <li><a href="https://www.linkedin.com/in/christina-reissel-06bab818a/">LinkedIn</a></li>
-          <li><a href="https://inspirehep.net/search?p=a%20C.Reissel.1">INSPIRE</a></li>
           <!-- <li><a href="assets/cv.pdf">CV</a></li> -->
         </ul>
       </div>
@@ -60,31 +69,66 @@
     <!-- ============ RESEARCH ============ -->
     <section id="research">
       <h2>Research</h2>
+      <p class="lead">
+        While noise is intrinsic to all measurements, in fundamental physics it dominates them. In LIGO's raw
+        strain data, noise exceeds even the loudest gravitational-wave signals by roughly three orders of magnitude;
+        at the LHC, QCD backgrounds outnumber Higgs boson production by ~10<sup>9</sup>. Noise rarely comes with
+        an underlying theory, which is precisely what makes it so hard to remove. AI changes this by
+        <strong>learning the structure of the noise directly from data</strong>. My work takes an interdisciplinary
+        approach, spanning gravitational-wave observatories and low- and high-energy particle physics, where
+        methods developed for one experiment transfer to the others.
+      </p>
+
       <div class="cards">
         <article class="card">
-          <h3>AI for gravitational-wave detectors</h3>
+          <h3>Noise suppression in gravitational-wave detectors</h3>
           <p>
-            Machine-learning noise subtraction for LIGO, including <em>Coherence DeepClean</em>,
-            which automatically selects witness channels to clean the strain data, and neural-network
-            feedforward control that reduces microseismic motion of the seismic-isolation platforms.
+            Thousands of auxiliary channels at LIGO record seismic, acoustic, magnetic and control-system activity.
+            Hard to interpret by eye, they encode much of the noise that limits the detector. I co-led the
+            <em>Coherence DeepClean</em> pipeline, which uses this information to autonomously clean detector data,
+            improving the sensitive volume to binary neutron stars by 5%. I am now moving from post hoc
+            subtraction to suppressing noise at its source, e.g. ML-based mitigation of microseismic motion.
           </p>
         </article>
         <article class="card">
-          <h3>Anomaly detection &amp; automated discovery</h3>
+          <h3>Physics-inspired time-series models</h3>
           <p>
-            Model-agnostic searches for new phenomena in scientific data. <em>AutoSciDACT</em> combines
-            contrastive embeddings with statistical two-sample tests to find and quantify deviations
-            from a reference distribution across domains.
+            Industry-standard time-series models do not transfer to physics data. I initiated and lead an effort
+            extending <em>state-space models</em> to LIGO and <em>Project 8</em>, an experiment that aims to measure
+            the neutrino mass. They reconstruct electron energies at higher efficiency and better resolution at lower
+            signal-to-noise ratios. The effort now spans three institutions and four graduate students.
           </p>
         </article>
         <article class="card">
-          <h3>Higgs physics at CMS</h3>
+          <h3>Interpretable embeddings &amp; anomaly detection</h3>
           <p>
-            Precision measurements of the Higgs boson in the H&rarr;b<span class="overline">b</span> channel
-            with the CMS experiment, plus early work on quantum machine-learning classifiers for
-            t<span class="overline">t</span>H(b<span class="overline">b</span>) analysis.
+            With <em>AutoSciDACT</em>, I build interpretable embedding spaces that map high-dimensional data to
+            low-dimensional representations preserving physics features. In these spaces, backgrounds can be
+            modelled with uncertainties, so anomalies and faint signals are found in statistically rigorous ways,
+            including a model-agnostic Higgs search I co-lead at CMS.
           </p>
         </article>
+        <article class="card">
+          <h3>Higgs boson physics at CMS</h3>
+          <p>
+            During my Ph.D., I contributed to improved measurements of Higgs boson couplings to fermions, including
+            the first simplified template cross-section measurement of VH&rarr;b<span class="overline">b</span> with
+            CMS, and developed ML methods with embedded symmetries to disentangle complex final states such as
+            t<span class="overline">t</span>H&rarr;b<span class="overline">b</span>.
+          </p>
+        </article>
+      </div>
+
+      <div class="vision">
+        <h3>Looking ahead</h3>
+        <p>
+          My goal is to transform AI in experimental physics from a data-analysis tool into one that understands and
+          controls noise at every level of data taking. This includes <strong>scientific foundation models</strong>
+          that compress the signal channel and all auxiliary measurements into learned representations for
+          noise-aware analysis, <strong>real-time deployment</strong> on FPGAs and GPUs inside the data-taking chain,
+          and <strong>agentic AI</strong> that monitors noise conditions, proposes changes to the detector, and
+          verifies their effect, closing the loop between measurement and analysis.
+        </p>
       </div>
     </section>
 
@@ -92,11 +136,35 @@
     <section id="publications">
       <h2>Selected publications</h2>
       <p class="muted">
-        Full list on <a href="https://scholar.google.com/citations?user=xYvfT5sAAAAJ&hl=en">Google Scholar</a>
-        and <a href="https://inspirehep.net/search?p=a%20C.Reissel.1">INSPIRE</a>.
+        I am a member of the CMS and LIGO-Virgo-KAGRA collaborations. Listed here are publications with limited
+        authorship or to which I directly contributed; see
+        <a href="https://scholar.google.com/citations?user=xYvfT5sAAAAJ&hl=en">Google Scholar</a> and
+        <a href="https://inspirehep.net/search?p=a%20C.Reissel.1">INSPIRE</a> for a full list.
+        <sup>*</sup>Equal contribution. <sup>&dagger;</sup>Corresponding author.
       </p>
 
       <ol class="pubs">
+        <li>
+          <span class="pub-title">PhyTS: A Benchmark for Weak-Signal Recovery in Physics Time Series</span>
+          <span class="pub-authors">B. Armstrong, J. Audenaert, H. P. Binney, &hellip;, <b>C. Reissel<sup>&dagger;</sup></b>, D. Rus, T. K. Rusch, A. Shporer, P. L. Slocum, T. E. Weiss, L. A. Winslow, K. Yoon</span>
+          <span class="pub-venue">NeurIPS 2026</span>
+        </li>
+        <li>
+          <span class="pub-title">An end-to-end framework for uncertainty-aware validation of generative models</span>
+          <span class="pub-authors">G. Badaracco, S. Benevedes, <b>C. Reissel</b>, P. Harris, G. Grosso</span>
+          <span class="pub-venue">arXiv:2610.37398 (2026), submitted to PRX Intelligence</span>
+          <span class="pub-links"><a href="https://arxiv.org/abs/2610.37398">arXiv</a></span>
+        </li>
+        <li>
+          <span class="pub-title">Toward autonomous denoising of gravitational-wave detector data</span>
+          <span class="pub-authors"><b>C. Reissel<sup>*</sup></b>, S. Soni<sup>*</sup>, M. Saleem, M. Coughlin, P. Harris, E. Katsavounidis</span>
+          <span class="pub-venue">Phys. Rev. D 113, 122007 (2026)</span>
+          <span class="pub-links">
+            <a href="https://arxiv.org/abs/2501.04883">arXiv</a>
+            <a href="https://journals.aps.org/prd/abstract/10.1103/35cp-vfwv">PRD</a>
+            <a href="https://github.com/chreissel/deepcleanv2">Code</a>
+          </span>
+        </li>
         <li>
           <span class="pub-title">Microseismic Noise Mitigation with Machine Learning for Advanced LIGO</span>
           <span class="pub-authors"><b>C. Reissel</b> et al.</span>
@@ -105,7 +173,7 @@
         </li>
         <li>
           <span class="pub-title">AutoSciDACT: Automated Scientific Discovery through Contrastive Embedding and Hypothesis Testing</span>
-          <span class="pub-authors">S. Bright-Thonney, <b>C. Reissel</b>, G. Grosso, N. Woodward, K. Govorkova, A. Novak, S. E. Park, E. Moreno, P. Harris</span>
+          <span class="pub-authors">S. Bright-Thonney, <b>C. Reissel</b>, G. Grosso, N. S. Woodward, K. Govorkova, A. Novak, S. E. Park, E. A. Moreno, P. Harris</span>
           <span class="pub-venue">NeurIPS 2025</span>
           <span class="pub-links">
             <a href="https://arxiv.org/abs/2510.21935">arXiv</a>
@@ -113,28 +181,106 @@
           </span>
         </li>
         <li>
-          <span class="pub-title">Coherence DeepClean: Toward autonomous denoising of gravitational-wave detector data</span>
-          <span class="pub-authors"><b>C. Reissel</b>, S. Soni, M. Saleem, M. Coughlin, P. Harris, E. Katsavounidis</span>
-          <span class="pub-venue">Physical Review D (2025)</span>
-          <span class="pub-links">
-            <a href="https://arxiv.org/abs/2501.04883">arXiv</a>
-            <a href="https://journals.aps.org/prd/abstract/10.1103/35cp-vfwv">PRD</a>
-            <a href="https://github.com/chreissel/deepcleanv2">Code</a>
-          </span>
+          <span class="pub-title">Contrastive Pretraining for Efficient Anomaly Detection in High-Energy Physics</span>
+          <span class="pub-authors">S. Bright-Thonney<sup>*</sup>, <b>C. Reissel<sup>*</sup></b>, G. Grosso, P. Harris</span>
+          <span class="pub-venue">AAAI Workshop on Anomaly Detection in Scientific Domains (2025)</span>
+        </li>
+        <li>
+          <span class="pub-title">Neural network-based search for unmodeled transients in LIGO-Virgo-KAGRA's third observing run</span>
+          <span class="pub-authors">E. A. Moreno, K. Govorkova, R. Raikman, S. Soni, E. Marx, W. Benoit, A. Gunny, D. Chatterjee, <b>C. Reissel</b>, M. M. Desai, R. Omer, M. Saleem, P. Harris, E. Katsavounidis, M. Coughlin, D. Rankin</span>
+          <span class="pub-venue">Phys. Rev. D 112, 022003 (2025)</span>
+        </li>
+        <li>
+          <span class="pub-title">Measurement of the t<span class="overline">t</span>H and tH production rates in the H&rarr;b<span class="overline">b</span> decay channel at &radic;s = 13 TeV</span>
+          <span class="pub-authors">CMS Collaboration</span>
+          <span class="pub-venue">JHEP 02 (2025) 097</span>
+        </li>
+        <li>
+          <span class="pub-title">Measurement of simplified template cross sections of the Higgs boson produced in association with W or Z bosons in the H&rarr;b<span class="overline">b</span> decay channel at &radic;s = 13 TeV</span>
+          <span class="pub-authors">CMS Collaboration</span>
+          <span class="pub-venue">Phys. Rev. D 109, 092011 (2024), Editors' Suggestion</span>
         </li>
         <li>
           <span class="pub-title">Higgs boson precision measurements in the H(&rarr;b<span class="overline">b</span>) decay channel with the CMS experiment</span>
           <span class="pub-authors"><b>C. Reissel</b></span>
-          <span class="pub-venue">PhD thesis, ETH Zürich (2024)</span>
+          <span class="pub-venue">Ph.D. thesis, ETH Zürich (2024), ETH Silver Medal</span>
           <span class="pub-links"><a href="https://inspirehep.net/literature/2796301">INSPIRE</a></span>
+        </li>
+        <li>
+          <span class="pub-title">A portrait of the Higgs boson by the CMS experiment ten years after the discovery</span>
+          <span class="pub-authors">CMS Collaboration</span>
+          <span class="pub-venue">Nature 607, 60&ndash;68 (2022)</span>
         </li>
         <li>
           <span class="pub-title">Higgs analysis with quantum classifiers</span>
           <span class="pub-authors">V. Belis, S. González-Castillo, <b>C. Reissel</b>, S. Vallecorsa, E. F. Combarro, G. Dissertori, F. Reiter</span>
-          <span class="pub-venue">EPJ Web of Conferences (CHEP 2021)</span>
+          <span class="pub-venue">EPJ Web of Conferences 251, 03070 (2021)</span>
           <span class="pub-links"><a href="https://arxiv.org/abs/2104.07692">arXiv</a></span>
         </li>
       </ol>
+    </section>
+
+    <!-- ============ TALKS ============ -->
+    <section id="talks">
+      <h2>Selected talks</h2>
+      <h3 class="subhead">Invited talks &amp; seminars</h3>
+      <ul class="entries">
+        <li><span class="date">05/2026</span><div><b>From the Biggest to the Smallest Scales: AI-Driven Timeseries Data Analysis in Fundamental Physics</b><br><span class="muted">IPA Colloquium, ETH Zürich</span></div></li>
+        <li><span class="date">05/2026</span><div><b>From Post Hoc Subtraction to Source Suppression: ML Noise Mitigation in Advanced LIGO</b><br><span class="muted">AI for Gravitational Waves Workshop, CERN</span></div></li>
+        <li><span class="date">10/2025</span><div><b>From the Biggest to the Smallest Scales: Timeseries Data Analysis in LIGO and Project 8</b><br><span class="muted">Project 8 Collaboration Meeting, MIT</span></div></li>
+        <li><span class="date">10/2024</span><div><b>Machine Learning for Real-Time Analysis of Gravitational Wave Data</b><br><span class="muted">International CHASC AstroStatistics Center, Harvard University</span></div></li>
+      </ul>
+      <h3 class="subhead">Conferences &amp; workshops</h3>
+      <ul class="entries">
+        <li><span class="date">12/2025</span><div><b>AutoSciDACT: Automated Scientific Discovery through Contrastive Embedding and Hypothesis Testing</b><br><span class="muted">NeurIPS, San Diego</span></div></li>
+        <li><span class="date">12/2025</span><div><b>An end-to-end pipeline for uncertainty-aware validation of generative AI</b><br><span class="muted">NeurIPS Workshop on Machine Learning and the Physical Sciences, San Diego</span></div></li>
+        <li><span class="date">10/2025</span><div><b>Reduction of Seismic Noise with Machine Learning</b><br><span class="muted">LIGO-Virgo-KAGRA Collaboration Meeting, Fort Collins</span></div></li>
+        <li><span class="date">09/2025</span><div><b>An ML Pipeline for Real-time Gravitational Wave Alerts</b> (on behalf of the ML4GW team)<br><span class="muted">Fast Machine Learning Conference, Zürich</span></div></li>
+        <li><span class="date">09/2024</span><div><b>Automated noise identification &amp; reduction for gravitational wave detection</b><br><span class="muted">LIGO-Virgo-KAGRA Collaboration Meeting, Barcelona</span></div></li>
+        <li><span class="date">09/2022</span><div><b>H(125) fermionic decays &ndash; CMS</b> (on behalf of the CMS Collaboration)<br><span class="muted">Higgs Hunting, Paris</span></div></li>
+        <li><span class="date">03/2022</span><div><b>VH(bb) &ndash; updated Run II results</b>, invited plenary<br><span class="muted">CMS Week, Geneva</span></div></li>
+        <li><span class="date">06/2021</span><div><b>Higgs decays to third-generation fermions at ATLAS and CMS</b> (on behalf of ATLAS and CMS)<br><span class="muted">LHCP 2021</span></div></li>
+      </ul>
+    </section>
+
+    <!-- ============ AWARDS ============ -->
+    <section id="awards">
+      <h2>Awards &amp; fellowships</h2>
+      <ul class="entries">
+        <li><span class="date">2026&ndash;2029</span><div><b>IAIFI Fellowship</b>, NSF AI Institute for Artificial Intelligence and Fundamental Interactions<br><span class="muted">For outstanding early-career research at the intersection of AI and fundamental physics.</span></div></li>
+        <li><span class="date">2024&ndash;2026</span><div><b>Postdoc.Mobility Fellowship</b>, Swiss National Science Foundation</div></li>
+        <li><span class="date">2024</span><div><b>ETH Zürich Silver Medal</b><br><span class="muted">Highest doctoral thesis award (at most 8% of dissertations per department).</span></div></li>
+        <li><span class="date">2022</span><div><b>VMP Assistant Award</b>, ETH Zürich<br><span class="muted">For excellence in teaching.</span></div></li>
+        <li><span class="date">2021</span><div><b>Poster Prize</b>, Bristol Quantum Information Technologies Workshop</div></li>
+      </ul>
+    </section>
+
+    <!-- ============ TEACHING & OUTREACH ============ -->
+    <section id="outreach">
+      <h2>Teaching, mentoring &amp; outreach</h2>
+      <div class="two-col">
+        <div>
+          <h3 class="subhead">Teaching &amp; mentoring</h3>
+          <ul class="plain">
+            <li>Mentoring graduate students on state-space models for Project 8 and LIGO (MIT, 2024&ndash;present)</li>
+            <li>Master's thesis supervision, MIT &amp; ETH Zürich: uncertainty-aware validation of generative AI (2024&ndash;2025)</li>
+            <li>Master's thesis supervision, University of Hamburg &amp; ETH Zürich: DNN architectures for t<span class="overline">t</span>H(b<span class="overline">b</span>) at CMS (2019&ndash;2020)</li>
+            <li>Teaching assistant, Classical Dynamics &amp; Electrodynamics, ETH Zürich (2018&ndash;2023)</li>
+            <li>Teaching assistant, Fundamental Analysis &amp; Linear Algebra, University of Göttingen (2014&ndash;2015)</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="subhead">Outreach &amp; leadership</h3>
+          <ul class="plain">
+            <li>Cambridge Science Festival (2026): research booth on AI and physics, with an interactive web demo of AutoSciDACT</li>
+            <li>MIT Splash (2025): co-led a session on AI and physics for ~100 high-school students</li>
+            <li>Article in <em>iX Special Quantencomputer</em> (2021): &ldquo;Quantum methods bring a breath of fresh air to machine learning&rdquo; (German)</li>
+            <li>Founder &amp; project leader of poly-E-fair, Switzerland's first online job fair, with 2,281 participants (2019&ndash;2021)</li>
+            <li>Vice President Student Relations, Telejob, ETH Zürich (2018&ndash;2020)</li>
+            <li>CMS Physics Masterclass for 100+ high-school students (2018&ndash;2019)</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <!-- ============ CONTACT ============ -->
@@ -142,9 +288,9 @@
       <h2>Contact</h2>
       <p>
         Massachusetts Institute of Technology<br>
-        Cambridge, MA, USA
+        60 Vassar St, Cambridge, MA, USA
       </p>
-      <!-- Add your email here, e.g. <p><a href="mailto:you@mit.edu">you@mit.edu</a></p> -->
+      <p><a href="mailto:creissel@mit.edu">creissel@mit.edu</a></p>
     </section>
   </main>
 

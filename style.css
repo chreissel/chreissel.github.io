@@ -80,7 +80,7 @@ section { padding: 3rem 0 1rem; }
 .links a:hover { background: var(--accent-soft); border-color: var(--accent); text-decoration: none; }
 
 /* ---------- research cards ---------- */
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.25rem; }
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
 .card {
   background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
   padding: 1.25rem 1.35rem; border-top: 3px solid var(--accent);
@@ -107,6 +107,27 @@ section { padding: 3rem 0 1rem; }
 }
 .pub-links a:hover { border-color: var(--accent); text-decoration: none; }
 
+/* ---------- research extras ---------- */
+.lead { font-size: 1.02rem; margin: 0 0 1.5rem; }
+.vision {
+  margin-top: 1.5rem; padding: 1.25rem 1.35rem; border-radius: 10px;
+  background: var(--accent-soft); border-left: 3px solid var(--accent);
+}
+.vision p { margin: 0; }
+
+/* ---------- talks / awards ---------- */
+.subhead { margin: 1.5rem 0 .75rem; color: var(--muted); font-family: "Inter", sans-serif; font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; }
+.entries { list-style: none; padding: 0; margin: 0; }
+.entries li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; padding: .6rem 0; border-bottom: 1px solid var(--border); }
+.entries li:last-child { border-bottom: 0; }
+.entries .date { color: var(--accent); font-weight: 500; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.entries .muted { font-size: .92rem; }
+
+/* ---------- teaching / outreach ---------- */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.plain { padding-left: 1.1rem; margin: 0; }
+.plain li { margin-bottom: .5rem; }
+
 /* ---------- footer ---------- */
 .site-footer { max-width: var(--max); margin: 3rem auto 0; padding: 1.5rem 16px 2.5rem; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--border); }
 
@@ -116,4 +137,7 @@ section { padding: 3rem 0 1rem; }
   .hero-photo img { width: 150px; height: 150px; }
   h1 { font-size: 2rem; }
   .nav { justify-content: center; }
+  .two-col { grid-template-columns: 1fr; gap: 0; }
+  .cards { grid-template-columns: 1fr; }
+  .entries li { grid-template-columns: 1fr; gap: .1rem; }
 }

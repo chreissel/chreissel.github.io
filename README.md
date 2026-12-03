@@ -3,8 +3,6 @@
 Static site (plain HTML + CSS, no build step). Open `index.html` in a browser to preview.
 
 ## To-do before going live
-- Replace `assets/photo.svg` with a headshot (update the `<img src>` in `index.html`).
-- Add your email in the Contact section and, optionally, `assets/cv.pdf` (uncomment the CV link).
 - Check the bio and publication list.
 
 ## Deploy on GitHub Pages

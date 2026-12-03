@@ -150,3 +150,6 @@ section { padding: 3rem 0 1rem; }
 /* title-only research cards */
 .card { display: flex; align-items: center; }
 .card h3 { margin: 0; }
+
+.talk-links { display: inline-flex; margin: .3rem 0 0 0; }
+.entries .talk-links { display: flex; }

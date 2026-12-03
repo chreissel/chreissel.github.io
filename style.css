@@ -80,11 +80,12 @@ section { padding: 3rem 0 1rem; }
 .links a:hover { background: var(--accent-soft); border-color: var(--accent); text-decoration: none; }
 
 /* ---------- research cards ---------- */
-.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
 .card {
   background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
   padding: 1.25rem 1.35rem; border-top: 3px solid var(--accent);
 }
+.card .card-sub { color: var(--accent); font-size: .85rem; font-weight: 500; margin: -.25rem 0 .5rem; }
 .card p { margin: 0; color: var(--muted); font-size: .95rem; }
 
 /* ---------- publications ---------- */
@@ -132,6 +133,10 @@ section { padding: 3rem 0 1rem; }
 .site-footer { max-width: var(--max); margin: 3rem auto 0; padding: 1.5rem 16px 2.5rem; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--border); }
 
 /* ---------- mobile ---------- */
+@media (max-width: 900px) {
+  .cards { grid-template-columns: 1fr; }
+}
+
 @media (max-width: 680px) {
   .hero { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 2rem; text-align: left; }
   .hero-photo img { width: 150px; height: 150px; }
